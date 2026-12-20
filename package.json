@@ -1,0 +1,14 @@
+{
+  "name": "ivana-dimitriou-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Προσωπική ιστοσελίδα — Ιβάνα Δημητρίου, Ψυχολόγος",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

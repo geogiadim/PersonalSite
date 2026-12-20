@@ -1,0 +1,168 @@
+@import "tailwindcss" source(none);
+
+/* Αρχεία που σαρώνει το Tailwind για κλάσεις */
+@source "../index.html";
+@source "../assets/js";
+
+/* ───────────── Παλέτα & γραμματοσειρές ───────────── */
+@theme {
+  --font-sans: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Literata", ui-serif, Georgia, serif;
+
+  --color-cream: #f3f8f7;
+  --color-sand: #e1e8e6;
+  --color-linen: #ebf1ef;
+  --color-ink: #132b2c;
+  --color-muted: #536869;
+
+  /* Θαλασσί (sea glass) — κύριο χρώμα */
+  --color-sea-50: #f2f8f9;
+  --color-sea-100: #e5f1f2;
+  --color-sea-200: #cce3e5;
+  --color-sea-300: #a5cdcf;
+  --color-sea-500: #589194;
+  --color-sea-700: #2c6265;
+  --color-sea-800: #1e4d50;
+  --color-sea-900: #0e3436;
+
+  /* Ρείκι (heather) — δευτερεύον χρώμα */
+  --color-heather-100: #f0ecf6;
+  --color-heather-200: #e2daec;
+  --color-heather-300: #cabedb;
+  --color-heather-500: #8e7da4;
+  --color-heather-600: #77668b;
+  --color-heather-700: #5f5072;
+}
+
+/* ───────────── Βάση ───────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-heather-200 text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-heather-500;
+  }
+}
+
+/* ───────────── Επαναχρησιμοποιούμενα στοιχεία ───────────── */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-medium transition duration-300;
+  }
+  .btn-primary {
+    @apply bg-sea-700 text-cream shadow-lg shadow-sea-700/20 hover:-translate-y-0.5 hover:bg-sea-800;
+  }
+  .btn-ghost {
+    @apply border border-ink/15 text-ink hover:border-ink/40 hover:bg-white/60;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-sm font-semibold tracking-[0.18em] text-heather-600 uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-10 bg-heather-500;
+  }
+  .section-title {
+    @apply font-serif text-3xl leading-tight font-medium text-balance text-ink sm:text-4xl lg:text-[2.75rem];
+  }
+  .card {
+    @apply rounded-3xl border border-ink/5 bg-white/70 p-7 shadow-[0_1px_0_rgba(19,43,44,0.04),0_20px_40px_-24px_rgba(19,43,44,0.18)] backdrop-blur-sm transition duration-300;
+  }
+  .icon-badge {
+    @apply grid size-12 shrink-0 place-items-center rounded-2xl;
+  }
+  .nav-link {
+    @apply relative py-1 text-sm text-muted transition-colors hover:text-ink;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-heather-500 transition-transform duration-300;
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    @apply scale-x-100;
+  }
+  .nav-link.is-active {
+    @apply text-ink;
+  }
+
+  /* Βιογραφικό: χρονολόγιο */
+  .cv-heading {
+    @apply flex items-center gap-3 text-sm font-semibold tracking-[0.14em] text-muted uppercase;
+  }
+  .cv-heading svg {
+    @apply size-5 shrink-0 text-sea-700;
+  }
+  .cv-timeline {
+    @apply mt-7 ml-1.5 space-y-9 border-l border-ink/15;
+  }
+  .cv-item {
+    @apply relative pl-8;
+  }
+  .cv-item::before {
+    content: "";
+    @apply absolute top-1.5 -left-1.25 size-2.25 rounded-full bg-heather-500 ring-4 ring-linen;
+  }
+  .cv-item + .cv-item::before {
+    @apply bg-sea-500;
+  }
+  .cv-date {
+    @apply text-xs font-semibold tracking-[0.14em] text-heather-600 uppercase;
+  }
+  .cv-title {
+    @apply mt-1.5 font-serif text-xl leading-snug text-balance;
+  }
+  .cv-org {
+    @apply mt-1 text-sm font-medium text-ink/75;
+  }
+  .cv-desc {
+    @apply mt-2 leading-relaxed text-muted;
+  }
+}
+
+/* ───────────── Εμφάνιση κατά το scroll (μόνο όταν τρέχει JS) ───────────── */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Κόκκος υφής στο φόντο του hero */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* FAQ: περιστροφή εικονιδίου */
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

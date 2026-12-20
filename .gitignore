@@ -1,0 +1,5 @@
+# Installed by `npm install`, never commit
+node_modules/
+
+# OS junk
+.DS_Store
