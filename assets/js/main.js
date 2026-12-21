@@ -10,23 +10,30 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ── Μενού κινητού ── */
+  const backdrop = document.getElementById("menu-backdrop");
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
   const setMenu = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Κλείσιμο μενού" : "Άνοιγμα μενού");
-    toggle.querySelector(".icon-open").classList.toggle("hidden", open);
-    toggle.querySelector(".icon-close").classList.toggle("hidden", !open);
-    menu.hidden = !open;
     header.toggleAttribute("data-menu-open", open);
+    menu.inert = !open;
+    if (open) menu.scrollTop = 0;
   };
-  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  toggle.addEventListener("click", () => setMenu(!isOpen()));
+  backdrop.addEventListener("click", () => setMenu(false));
+  header.addEventListener("click", (e) => {
+    if (isOpen() && e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("focusin", (e) => {
+    if (isOpen() && !header.contains(e.target)) setMenu(false);
+  });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menu.hidden) {
+    if (e.key === "Escape" && isOpen()) {
       setMenu(false);
       toggle.focus();
     }
   });
-  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setMenu(false));
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && isOpen() && setMenu(false));
 
   /* ── Σταδιακή εμφάνιση στοιχείων σε ομάδες ── */
   document.querySelectorAll("[data-stagger]").forEach((group) => {
@@ -63,7 +70,10 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const href = `#${entry.target.id}`;
-          navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === href));
+          navLinks.forEach((link) => {
+            if (link.getAttribute("href") === href) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
         });
       },
       { rootMargin: "-45% 0px -50% 0px" }
