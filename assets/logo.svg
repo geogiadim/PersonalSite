@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="108 0 1100 1100">
+  <defs>
+    <!-- The peach wash fades to transparency between the open curves. -->
+    <linearGradient id="peach-wash" gradientUnits="userSpaceOnUse" x1="882" y1="300" x2="1160" y2="330">
+      <stop stop-color="#f6c6ab" stop-opacity=".5"/>
+      <stop offset=".35" stop-color="#f8ceb6" stop-opacity=".4"/>
+      <stop offset=".75" stop-color="#fad9c4" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#fad9c4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="top-tips" gradientUnits="userSpaceOnUse" x1="0" y1="28" x2="0" y2="132">
+      <stop stop-color="#302a25" stop-opacity="0"/>
+      <stop offset="1" stop-color="#302a25"/>
+    </linearGradient>
+    <linearGradient id="right-tips" gradientUnits="userSpaceOnUse" x1="1094" x2="1198">
+      <stop stop-color="#302a25"/>
+      <stop offset="1" stop-color="#302a25" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Follow the long, crossing pencil strokes in logo1.png. -->
+    <g id="lines" fill="none" stroke="#302a25" stroke-linecap="round">
+      <path d="M429 506C429 364 552 248 685 248C807 248 919 352 919 477C919 613 802 716 678 716C542 716 429 610 429 506Z"/>
+      <path stroke="url(#top-tips)" d="M806 27C833 140 966 206 1035 216M1032 26C904 119 851 228 885 354"/>
+      <path stroke="url(#right-tips)" d="M1035 216Q1115 233 1195 172M885 354C912 456 1009 534 1094 536Q1151 535 1201 498"/>
+      <path d="M429 487C431 634 403 676 409 758C415 839 507 865 606 860C831 860 874 827 980 755Q1096 666 1094 536"/>
+      <path d="M918 475C915 606 900 702 874 787C836 914 766 1013 637 1015C573 1015 533 987 485 985C390 981 355 1017 271 975C213 939 177 875 183 805Q187 757 238 708C290 644 476 620 551 710C644 822 784 769 890 589"/>
+      <path d="M120 552C232 724 270 753 389 802C436 824 396 864 489 962Q516 990 566 1003"/>
+      <path d="M183 805C175 899 265 850 311 917C348 972 317 1018 266 1048C174 1101 77 1004 138 905Q184 850 232 938"/>
+      <path d="M382 993C492 994 472 952 441 904C396 835 427 812 513 844C579 868 529 952 481 984"/>
+      <path d="M426 548C442 639 546 659 571 732C598 816 552 856 464 826"/>
+      <path d="M500 650C600 729 719 801 870 620M523 664C625 728 742 829 883 602"/>
+      <ellipse cx="697" cy="193" rx="39" ry="37"/>
+      <ellipse cx="872" cy="544" rx="32" ry="31"/>
+    </g>
+    <!-- Small variations in edge pressure at larger display sizes. -->
+    <filter id="paper" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".105" numOctaves="3" seed="12"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <style>
+      .ink { stroke-width: 5 }
+      @media (max-width: 80px) {
+        .ink { stroke-width: 14 }
+        .detail { filter: none }
+      }
+    </style>
+  </defs>
+
+  <g fill="#e7b59f">
+    <path fill="url(#peach-wash)" d="M906 161C951 192 1001 211 1035 216Q1115 233 1195 172L1201 498Q1151 535 1094 536C1009 534 912 456 885 354C866 285 874 221 906 161Z"/>
+    <ellipse cx="697" cy="193" rx="39" ry="37"/>
+    <ellipse cx="872" cy="544" rx="32" ry="31" fill="#a8b6a2"/>
+    <path d="M220 893C237 855 337 900 327 965C318 1007 215 951 220 893Z" fill="#eed0bc"/>
+    <path d="M433 662C487 631 609 727 569 812C553 845 430 850 414 765Q405 690 433 662Z" fill="#fae8d2"/>
+    <path d="M441 831C492 822 582 861 525 925C485 971 458 927 431 882Q411 841 441 831Z" fill="#d9dccb"/>
+  </g>
+
+  <!-- Graphite builds up inside the junctions. -->
+  <g fill="#38312b" opacity=".81">
+    <g id="shading">
+      <path d="M843 105Q903 186 950 110Q902 167 980 199Q903 149 880 234Q914 169 843 105Z"/>
+      <path d="M886 356Q920 445 952 461Q917 432 919 502Q923 435 886 356Z"/>
+      <path d="M1013 505Q1090 555 1158 522Q1097 534 1083 619Q1100 560 1013 505Z"/>
+      <path d="M428 519C426 640 422 630 348 653C417 639 416 675 409 739C418 646 426 635 514 675C425 623 431 554 499 649Q430 577 428 519Z"/>
+      <path d="M172 625Q225 717 294 675Q219 709 302 761Q235 702 195 757Q249 696 172 625Z"/>
+      <path d="M182 800Q180 865 142 904Q184 856 238 936Q178 852 270 881Q185 865 182 800Z"/>
+      <path d="M301 904Q338 956 382 993Q319 987 284 1036Q337 993 267 971Q352 1005 301 904Z"/>
+      <path d="M327 777Q423 830 408 729Q410 824 484 832Q405 818 443 895Q422 818 327 777Z"/>
+      <path d="M466 829Q600 866 571 732Q578 874 665 857Q575 853 530 921Q578 852 466 829Z"/>
+      <path d="M439 898Q489 988 539 909Q482 977 568 1003Q497 969 419 991Q508 980 439 898Z"/>
+      <path d="M774 850Q875 832 895 705Q868 835 955 771Q875 816 829 899Q886 810 774 850Z"/>
+    </g>
+  </g>
+
+  <use xlink:href="#lines" class="ink" opacity=".85"/>
+  <g class="detail" filter="url(#paper)">
+    <g fill="none" stroke="#382f29" stroke-width="2" opacity=".6">
+      <use xlink:href="#shading" transform="translate(2 -3)"/>
+      <use xlink:href="#shading" transform="rotate(-.43 612 575)"/>
+      <use xlink:href="#shading" transform="rotate(.45 612 575)"/>
+    </g>
+    <use xlink:href="#lines" transform="translate(-2 3)" stroke-width="3" opacity=".52"/>
+    <use xlink:href="#lines" transform="rotate(.42 600 541)" stroke-width="2.5" opacity=".45"/>
+    <use xlink:href="#lines" transform="rotate(-.32 648 520)" stroke-width="2" opacity=".45"/>
+  </g>
+</svg>

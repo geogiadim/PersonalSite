@@ -1,86 +1,71 @@
-# Ιβάνα Δημητρίου: personal website
+# Ιβάνα Δημητρίου — Ψυχολόγος
 
-A one-page static site in Greek (HTML + Tailwind CSS v4 + vanilla JS). There is no framework or server, so it can be hosted free on GitHub Pages.
-
-```
-index.html            ← all content (Greek copy)
-assets/css/style.css  ← compiled Tailwind CSS (generated, but committed so Pages can serve it)
-assets/js/main.js     ← mobile menu, sticky header, scroll animations, active nav link
-assets/img/           ← put her photo here as ivana.jpg
-assets/favicon.svg
-src/input.css         ← Tailwind source: colours, fonts, components
-.nojekyll             ← tells GitHub Pages to serve the files as-is
-```
-
-## Before going live: things to fill in
-
-Search `index.html` for `EDIT` and `69X` to find every spot.
-
-| What | Where |
-|---|---|
-| **Phone number** | `tel:+3069XXXXXXXX` (contact card + footer icon), the visible text `+30 69X XXX XXXX`, and `"telephone"` in the JSON-LD block in `<head>` |
-| **Photo** | Save a portrait as `assets/img/ivana.jpg` (about 1000×1250 px, under 300 KB). Until it exists, an "ΙΔ" monogram is shown. |
-| **Site URL** | Once deployed, uncomment the `og:url` / `og:image` / `canonical` lines in `<head>` so link previews on Viber, Facebook and LinkedIn show her photo. |
-| Office address | "Η διεύθυνση γνωστοποιείται κατά τον προγραμματισμό του ραντεβού" in *Πληροφορίες → Συνεδρίες*. Replace it with the address if she wants it public. |
-
-The text follows her revised copy (`Site.pdf`, December 2026). The email (`dimitriouiva@gmail.com`) and Instagram handle (`@ivanadimitriou.psy`) come from that document.
+A single-page website in Greek for Ιβάνα Δημητρίου’s psychology practice in Thessaloniki and online. It uses HTML, Tailwind CSS v4 and vanilla JavaScript. The configured site URL is [ivanadimitriou.github.io/me/](https://ivanadimitriou.github.io/me/).
 
 ## Preview locally
 
-Open `index.html` in a browser, or run:
+Open [index.html](index.html) directly in a browser. The compiled CSS is included, so you can preview the site without installing dependencies.
+
+For a local HTTP preview, run this from the repository root and open [http://127.0.0.1:8000](http://127.0.0.1:8000/).
 
 ```bash
-python3 -m http.server 8000   # then visit http://localhost:8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Changing styles
+## Edit the site
 
-`assets/css/style.css` is compiled. If you add or change Tailwind classes in `index.html`, rebuild it:
+| File | What to edit |
+| --- | --- |
+| [index.html](index.html) | Greek copy, navigation, contact links, metadata and structured data |
+| [src/input.css](src/input.css) | Colours, typography, logo positioning, components and animations |
+| [assets/js/main.js](assets/js/main.js) | Mobile menu, fixed header, scroll effects, active navigation link and footer year |
+| [assets/css/style.css](assets/css/style.css) | Generated stylesheet. Rebuild it from the source and commit it with style changes. |
 
-```bash
-npm install        # first time only
-npm run dev        # rebuilds automatically while you edit
-npm run build      # one-off minified build: run this before committing
-```
+### Content and contact details
 
-Changing only text does not need a rebuild.
+The contact details, portrait and social preview metadata are already populated. When changing them, keep these locations in sync in `index.html`.
 
-## Deploy free on GitHub Pages
+- **Name and title** — Check the navbar, hero, footer, page title, Open Graph tags and the `Person` JSON-LD block. The short label under the name in the hero is «Ψυχολόγος».
+- **Phone and email** — Update the visible text and the `tel:` or `mailto:` links in Επικοινωνία and the footer, plus `telephone` and `email` in JSON-LD. The visible email includes a `<wbr />` for line wrapping.
+- **Instagram and LinkedIn** — Update the contact cards, footer links and JSON-LD `sameAs` list.
+- **Office address** — Πληροφορίες → Συνεδρίες explains that the address is shared when booking. The public metadata lists only the city and country.
+- **Portrait** — [assets/img/ivana.jpg](assets/img/ivana.jpg) appears in the hero and in social link previews. Check the 4∶5 crop when replacing it. The hero shows «ΙΔ» if the image fails to load.
 
-1. **Create a repository** on GitHub. Either:
-   - name it `<your-username>.github.io` → the site lives at `https://<your-username>.github.io/`, or
-   - give it any name, e.g. `ivana-dimitriou` → the site lives at `https://<your-username>.github.io/ivana-dimitriou/`.
+### Logo and favicon
 
-   All paths in the site are relative, so both work. On a free account the repo must be **public**. That is fine, because everything in it is public on the site anyway.
+| Asset | Where it is used |
+| --- | --- |
+| [logo1-transparent.png](assets/logo1-transparent.png) | The navbar, footer and watermark in Προσέγγιση all load this transparent PNG. |
+| [favicon.svg](assets/favicon.svg) | Browser tab icon. A simplified version of the vector logo with a cream background for small sizes. |
+| [logo.svg](assets/logo.svg) | Standalone vector artwork with pencil strokes and a fading peach wash. It served as the favicon reference. |
+| [logo1.png](assets/logo1.png) and [logo2.png](assets/logo2.png) | Original artwork kept for reference. The transparent PNG was made from `logo1.png`. |
 
-2. **Push the code** from this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial site"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
-   git push -u origin main
-   ```
+The navbar and footer display the PNG in colour at 48 × 48 CSS pixels. Only the watermark uses grayscale and inversion, at 15% opacity. The `.brand-logo` rule in `src/input.css` compensates for the transparent margins. Recheck the alignment if you replace the image with a different crop.
 
-3. **Turn on Pages**: in the repo, go to **Settings → Pages → Build and deployment**, set **Source: Deploy from a branch**, then **Branch: `main`**, folder **`/ (root)`**, and **Save**. After 1–2 minutes the URL appears at the top of that page.
+The favicon is independent of the other files. Editing `logo.svg` leaves the page and favicon unchanged. To update the tab icon, edit `assets/favicon.svg` directly and check it at 16 and 32 pixels on light and dark backgrounds.
 
-4. **Updating**: edit, then `git add . && git commit -m "..." && git push`. The site redeploys automatically within a minute or two.
+## Build the CSS
 
-### Optional: her own domain (recommended for a professional site)
+Use Node.js and npm for style changes. Install the dependencies from `package-lock.json` with `npm ci`. Then choose the command that fits your workflow.
 
-A `.gr` or `.com` domain (e.g. `ivanadimitriou.gr`) costs roughly €10–20/year from any registrar. Hosting stays free.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Watch for changes and rebuild CSS. Run the preview server separately if needed. |
+| `npm run build` | Produce the minified `assets/css/style.css` for publishing. |
 
-1. In **Settings → Pages → Custom domain**, enter the domain and save. GitHub adds a `CNAME` file to the repo.
-2. At the registrar's DNS settings, add:
-   - four **A** records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - one **CNAME** record for `www` → `<your-username>.github.io`
-3. When the DNS check passes (minutes to a few hours), tick **Enforce HTTPS**.
+Tailwind scans `index.html` and `assets/js/`. Run the minified build after editing `src/input.css` or changing Tailwind classes. Text edits and image replacements at the same paths need no rebuild.
 
-### Is GitHub Pages OK for this?
+## Publish on GitHub Pages
 
-Yes. It is free and fast, includes HTTPS, and a personal or professional profile site is within its terms. GitHub only disallows using Pages mainly to run an online business, e-commerce or SaaS. Free alternatives that work the same way with this folder: Cloudflare Pages and Netlify.
+The publishing repository is [ivanadimitriou/me](https://github.com/ivanadimitriou/me). For [branch-based publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), select **Settings → Pages → Deploy from a branch**, then choose **main** and **/ (root)**. Keep `.nojekyll` and the compiled CSS in the repository.
 
-### Privacy note
+1. Preview the changes at mobile and desktop widths. Check the menu, contact links, portrait, logo and favicon.
+2. Run `git status` and `git remote -v`. Confirm that your publishing remote points to `ivanadimitriou/me`. Remote names vary by clone.
+3. Commit the intended changes, including any new assets and rebuilt CSS. If the publishing remote is named `iva`, push with `git push iva main`.
+4. Check the Pages deployment in the repository’s **Actions** tab, then verify the published site.
 
-The site sets no cookies and has no analytics. The only third-party request is Google Fonts (Literata + Commissioner). If you want zero third-party requests, download the fonts (e.g. via google-webfonts-helper), put them in `assets/fonts/`, and replace the Google Fonts `<link>` with `@font-face` rules in `src/input.css`.
+If the site moves, update the absolute `canonical`, `og:url` and `og:image` URLs in `index.html`. The page uses relative paths for local assets. For a custom domain, follow [GitHub’s domain and DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+## Privacy and fonts
+
+The site code sets no cookies and includes no analytics. It loads Literata and Commissioner from Google Fonts. To self-host them, add font files with Greek support under `assets/fonts/`, define `@font-face` rules in `src/input.css`, remove the Google Fonts stylesheet and preconnect links from `index.html`, then rebuild the CSS.

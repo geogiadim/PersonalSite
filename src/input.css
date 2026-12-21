@@ -53,6 +53,11 @@
 
 /* ───────────── Επαναχρησιμοποιούμενα στοιχεία ───────────── */
 @layer components {
+  .brand-logo {
+    /* Center the drawing within the PNG's uneven transparent margins. */
+    transform-origin: 70% top;
+    scale: 1.14;
+  }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-medium transition duration-300;
   }
