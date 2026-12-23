@@ -29,20 +29,21 @@ The contact details, portrait and social preview metadata are already populated.
 - **Phone and email** — Update the visible text and the `tel:` or `mailto:` links in Επικοινωνία and the footer, plus `telephone` and `email` in JSON-LD. The visible email includes a `<wbr />` for line wrapping.
 - **Instagram and LinkedIn** — Update the contact cards, footer links and JSON-LD `sameAs` list.
 - **Office address** — Πληροφορίες → Συνεδρίες explains that the address is shared when booking. The public metadata lists only the city and country.
-- **Portrait** — [assets/img/ivana.jpg](assets/img/ivana.jpg) appears in the hero and in social link previews. Check the 4∶5 crop when replacing it. The hero shows «ΙΔ» if the image fails to load.
+- **Portrait** — The hero loads the 4∶5 WebP files in [assets/img/portrait/](assets/img/portrait/) at 480, 800 or 1200 pixels wide, depending on the screen. Social link previews use `ivana-social.jpg`. When replacing the portrait, regenerate all four files from the new original, and update `og:image:width` and `og:image:height` if the social image size changes. The hero shows «ΙΔ» if the image fails to load.
 
 ### Logo and favicon
 
 | Asset | Where it is used |
 | --- | --- |
-| [logo1-transparent.png](assets/logo1-transparent.png) | The navbar, footer and watermark in Προσέγγιση all load this transparent PNG. |
-| [favicon.svg](assets/favicon.svg) | Browser tab icon with an embedded copy of `logo1.png` clipped to a rounded square. |
-| [logo.svg](assets/logo.svg) | Standalone vector artwork with pencil strokes and a fading peach wash. |
-| [logo1.png](assets/logo1.png) and [logo2.png](assets/logo2.png) | Original artwork kept for reference. The transparent PNG was made from `logo1.png`. |
+| [logo-144.webp](assets/img/logo/logo-144.webp) | Navbar and footer. |
+| [logo-512.webp](assets/img/logo/logo-512.webp) | Watermark in Προσέγγιση. |
+| [favicon-48.png](assets/img/favicon/favicon-48.png) and [favicon-96.png](assets/img/favicon/favicon-96.png) | Browser tab and search result icons, with rounded corners. |
+| [apple-touch-icon.png](assets/img/favicon/apple-touch-icon.png) | iPhone and iPad home screen icon, 180 × 180 pixels. |
+| [initials/](assets/img/initials/) | Full-size originals of the portrait, logos and previous SVG favicon. The page does not load these. |
 
-The navbar and footer display the PNG in colour at 48 × 48 CSS pixels. Only the watermark uses grayscale and inversion, at 15% opacity. The `.brand-logo` rule in `src/input.css` compensates for the transparent margins. Recheck the alignment if you replace the image with a different crop.
+The navbar and footer display the logo in colour at 48 × 48 CSS pixels. Only the watermark uses grayscale and inversion, at 15% opacity. The `.brand-logo` rule in `src/input.css` compensates for the transparent margins. Recheck the alignment if you replace the image with a different crop.
 
-When replacing `logo1.png`, update the base64 data in `assets/favicon.svg` and increment the favicon URL version in `index.html` so browsers load the new icon. Check it at 16 and 32 pixels on light and dark backgrounds.
+The logo files are resized from `initials/logo1-transparent.png`, and the icons from the artwork in `initials/favicon.svg`. When replacing an original, regenerate the matching files. Check the favicon at 16 and 32 pixels on light and dark backgrounds.
 
 ## Build the CSS
 
@@ -66,7 +67,7 @@ The publishing repository is [ivanadimitriou/me](https://github.com/ivanadimitri
 
 The site uses the custom domain `ivanadimitriou.gr`, set in the root `CNAME` file and in the repository’s **Settings → Pages → Custom domain**. Keep the `CNAME` file in the repository. The DNS records are managed at Papaki: four `A` and four `AAAA` records for the apex point to GitHub Pages, and `www` is a `CNAME` to `ivanadimitriou.github.io`. See [GitHub’s domain and DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-If the domain changes, update the `CNAME` file and the absolute `canonical`, `og:url` and `og:image` URLs in `index.html`. The page uses relative paths for local assets.
+If the domain changes, update the `CNAME` file and the absolute `canonical`, `og:url` and `og:image` URLs in `index.html`, and the URLs in `robots.txt` and `sitemap.xml`. The page uses relative paths for local assets.
 
 ## Privacy and fonts
 
