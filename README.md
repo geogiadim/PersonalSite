@@ -1,74 +1,67 @@
 # Ιβάνα Δημητρίου — Ψυχολόγος
 
-A single-page website in Greek for Ιβάνα Δημητρίου’s psychology practice in Thessaloniki and online. It uses HTML, Tailwind CSS v4 and vanilla JavaScript. The site is published at [ivanadimitriou.gr](https://ivanadimitriou.gr/).
+The website of Ιβάνα Δημητρίου (Ivana Dimitriou), a psychologist offering individual, couples and family sessions in Thessaloniki and online. The site is a single page in Greek.
 
-## Preview locally
+**Live site: [ivanadimitriou.gr](https://ivanadimitriou.gr/)**
 
-Open [index.html](index.html) directly in a browser. The compiled CSS is included, so you can preview the site without installing dependencies.
+## Built with
 
-For a local HTTP preview, run this from the repository root and open [http://127.0.0.1:8000](http://127.0.0.1:8000/).
+- HTML and vanilla JavaScript, with no framework
+- [Tailwind CSS v4](https://tailwindcss.com/), compiled to a static stylesheet
+- [GitHub Pages](https://pages.github.com/) for hosting
+
+The site code sets no cookies and includes no analytics. Fonts load from Google Fonts.
+
+## Run locally
+
+The compiled CSS is in the repository, so you can preview the site without installing anything:
 
 ```bash
+git clone https://github.com/ivanadimitriou/me.git
+cd me
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Edit the site
+Then open [http://127.0.0.1:8000](http://127.0.0.1:8000/).
 
-| File | What to edit |
-| --- | --- |
-| [index.html](index.html) | Greek copy, navigation, contact links, metadata and structured data |
-| [src/input.css](src/input.css) | Colours, typography, logo positioning, components and animations |
-| [assets/js/main.js](assets/js/main.js) | Mobile menu, fixed header, scroll effects, active navigation link and footer year |
-| [assets/css/style.css](assets/css/style.css) | Generated stylesheet. Rebuild it from the source and commit it with style changes. |
+To change styles, install [Node.js](https://nodejs.org/) and run:
 
-### Content and contact details
+```bash
+npm ci
+npm run dev     # rebuild the CSS on every change
+npm run build   # create the minified CSS for publishing
+```
 
-The contact details, portrait and social preview metadata are already populated. When changing them, keep these locations in sync in `index.html`.
+Run the build after editing `src/input.css` or changing Tailwind classes. Do not edit `assets/css/style.css` directly, because the build overwrites it.
 
-- **Name and title** — Check the navbar, hero, footer, page title, Open Graph tags and the `Person` JSON-LD block. The short label under the name in the hero is «Ψυχολόγος».
-- **Phone and email** — Update the visible text and the `tel:` or `mailto:` links in Επικοινωνία and the footer, plus `telephone` and `email` in JSON-LD. The visible email includes a `<wbr />` for line wrapping.
-- **Instagram and LinkedIn** — Update the contact cards, footer links and JSON-LD `sameAs` list.
-- **Office address** — Πληροφορίες → Συνεδρίες explains that the address is shared when booking. The public metadata lists only the city and country.
-- **Portrait** — The hero loads the 4∶5 WebP files in [assets/img/portrait/](assets/img/portrait/) at 480, 800 or 1200 pixels wide, depending on the screen. Social link previews use `ivana-social.jpg`. When replacing the portrait, regenerate all four files from the new original, and update `og:image:width` and `og:image:height` if the social image size changes. The hero shows «ΙΔ» if the image fails to load.
+## Project structure
 
-### Logo and favicon
+```text
+├── index.html          Page content, metadata and structured data
+├── src/input.css       Tailwind source: colours, typography, components
+├── assets/
+│   ├── css/style.css   Compiled stylesheet
+│   ├── js/main.js      Mobile menu, scroll effects, active navigation link
+│   └── img/
+│       ├── portrait/   Responsive portrait and social preview image
+│       ├── logo/       Navbar, footer and watermark logos
+│       ├── favicon/    Browser and home screen icons
+│       └── initials/   Full-size originals, not loaded by the page
+├── CNAME               Custom domain for GitHub Pages
+├── robots.txt
+└── sitemap.xml
+```
 
-| Asset | Where it is used |
-| --- | --- |
-| [logo-144.webp](assets/img/logo/logo-144.webp) | Navbar and footer. |
-| [logo-512.webp](assets/img/logo/logo-512.webp) | Watermark in Προσέγγιση. |
-| [favicon-48.png](assets/img/favicon/favicon-48.png) and [favicon-96.png](assets/img/favicon/favicon-96.png) | Browser tab and search result icons, with rounded corners. |
-| [apple-touch-icon.png](assets/img/favicon/apple-touch-icon.png) | iPhone and iPad home screen icon, 180 × 180 pixels. |
-| [initials/](assets/img/initials/) | Full-size originals of the portrait, logos and previous SVG favicon. The page does not load these. |
+## Maintenance
 
-The navbar and footer display the logo in colour at 48 × 48 CSS pixels. Only the watermark uses grayscale and inversion, at 15% opacity. The `.brand-logo` rule in `src/input.css` compensates for the transparent margins. Recheck the alignment if you replace the image with a different crop.
+- **Contact details:** update the visible text, the links in the contact section and footer, and the JSON-LD block in `index.html`.
+- **Images:** keep the original in `assets/img/initials/` and regenerate every resized version. If the social preview changes size, update `og:image:width` and `og:image:height`.
+- **Domain:** update `CNAME`, `robots.txt`, `sitemap.xml`, and the `canonical`, `og:url` and `og:image` URLs in `index.html`.
 
-The logo files are resized from `initials/logo1-transparent.png`, and the icons from the artwork in `initials/favicon.svg`. When replacing an original, regenerate the matching files. Check the favicon at 16 and 32 pixels on light and dark backgrounds.
+## Deployment
 
-## Build the CSS
+GitHub Pages publishes the root of the `main` branch. Commit the compiled CSS with any style changes, then push to `main` to update the live site. Keep `CNAME` and `.nojekyll` in the repository.
 
-Use Node.js and npm for style changes. Install the dependencies from `package-lock.json` with `npm ci`. Then choose the command that fits your workflow.
+## Rights
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Watch for changes and rebuild CSS. Run the preview server separately if needed. |
-| `npm run build` | Produce the minified `assets/css/style.css` for publishing. |
-
-Tailwind scans `index.html` and `assets/js/`. Run the minified build after editing `src/input.css` or changing Tailwind classes. Text edits and image replacements at the same paths need no rebuild.
-
-## Publish on GitHub Pages
-
-The publishing repository is [ivanadimitriou/me](https://github.com/ivanadimitriou/me). For [branch-based publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), select **Settings → Pages → Deploy from a branch**, then choose **main** and **/ (root)**. Keep `.nojekyll` and the compiled CSS in the repository.
-
-1. Preview the changes at mobile and desktop widths. Check the menu, contact links, portrait, logo and favicon.
-2. Run `git status` and `git remote -v`. Confirm that your publishing remote points to `ivanadimitriou/me`. Remote names vary by clone.
-3. Commit the intended changes, including any new assets and rebuilt CSS. If the publishing remote is named `iva`, push with `git push iva main`.
-4. Check the Pages deployment in the repository’s **Actions** tab, then verify the published site.
-
-The site uses the custom domain `ivanadimitriou.gr`, set in the root `CNAME` file and in the repository’s **Settings → Pages → Custom domain**. Keep the `CNAME` file in the repository. The DNS records are managed at Papaki: four `A` and four `AAAA` records for the apex point to GitHub Pages, and `www` is a `CNAME` to `ivanadimitriou.github.io`. See [GitHub’s domain and DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
-
-If the domain changes, update the `CNAME` file and the absolute `canonical`, `og:url` and `og:image` URLs in `index.html`, and the URLs in `robots.txt` and `sitemap.xml`. The page uses relative paths for local assets.
-
-## Privacy and fonts
-
-The site code sets no cookies and includes no analytics. It loads Literata and Commissioner from Google Fonts. To self-host them, add font files with Greek support under `assets/fonts/`, define `@font-face` rules in `src/input.css`, remove the Google Fonts stylesheet and preconnect links from `index.html`, then rebuild the CSS.
+This repository does not include an open-source licence. Please ask before reusing the text, portrait, logo or code.
