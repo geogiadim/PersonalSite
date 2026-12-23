@@ -1,6 +1,6 @@
 # Ιβάνα Δημητρίου — Ψυχολόγος
 
-A single-page website in Greek for Ιβάνα Δημητρίου’s psychology practice in Thessaloniki and online. It uses HTML, Tailwind CSS v4 and vanilla JavaScript. The configured site URL is [ivanadimitriou.github.io/me/](https://ivanadimitriou.github.io/me/).
+A single-page website in Greek for Ιβάνα Δημητρίου’s psychology practice in Thessaloniki and online. It uses HTML, Tailwind CSS v4 and vanilla JavaScript. The site is published at [ivanadimitriou.gr](https://ivanadimitriou.gr/).
 
 ## Preview locally
 
@@ -36,13 +36,13 @@ The contact details, portrait and social preview metadata are already populated.
 | Asset | Where it is used |
 | --- | --- |
 | [logo1-transparent.png](assets/logo1-transparent.png) | The navbar, footer and watermark in Προσέγγιση all load this transparent PNG. |
-| [favicon.svg](assets/favicon.svg) | Browser tab icon. A simplified version of the vector logo with a cream background for small sizes. |
-| [logo.svg](assets/logo.svg) | Standalone vector artwork with pencil strokes and a fading peach wash. It served as the favicon reference. |
+| [favicon.svg](assets/favicon.svg) | Browser tab icon with an embedded copy of `logo1.png` clipped to a rounded square. |
+| [logo.svg](assets/logo.svg) | Standalone vector artwork with pencil strokes and a fading peach wash. |
 | [logo1.png](assets/logo1.png) and [logo2.png](assets/logo2.png) | Original artwork kept for reference. The transparent PNG was made from `logo1.png`. |
 
 The navbar and footer display the PNG in colour at 48 × 48 CSS pixels. Only the watermark uses grayscale and inversion, at 15% opacity. The `.brand-logo` rule in `src/input.css` compensates for the transparent margins. Recheck the alignment if you replace the image with a different crop.
 
-The favicon is independent of the other files. Editing `logo.svg` leaves the page and favicon unchanged. To update the tab icon, edit `assets/favicon.svg` directly and check it at 16 and 32 pixels on light and dark backgrounds.
+When replacing `logo1.png`, update the base64 data in `assets/favicon.svg` and increment the favicon URL version in `index.html` so browsers load the new icon. Check it at 16 and 32 pixels on light and dark backgrounds.
 
 ## Build the CSS
 
@@ -64,7 +64,9 @@ The publishing repository is [ivanadimitriou/me](https://github.com/ivanadimitri
 3. Commit the intended changes, including any new assets and rebuilt CSS. If the publishing remote is named `iva`, push with `git push iva main`.
 4. Check the Pages deployment in the repository’s **Actions** tab, then verify the published site.
 
-If the site moves, update the absolute `canonical`, `og:url` and `og:image` URLs in `index.html`. The page uses relative paths for local assets. For a custom domain, follow [GitHub’s domain and DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+The site uses the custom domain `ivanadimitriou.gr`, set in the root `CNAME` file and in the repository’s **Settings → Pages → Custom domain**. Keep the `CNAME` file in the repository. The DNS records are managed at Papaki: four `A` and four `AAAA` records for the apex point to GitHub Pages, and `www` is a `CNAME` to `ivanadimitriou.github.io`. See [GitHub’s domain and DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+If the domain changes, update the `CNAME` file and the absolute `canonical`, `og:url` and `og:image` URLs in `index.html`. The page uses relative paths for local assets.
 
 ## Privacy and fonts
 
